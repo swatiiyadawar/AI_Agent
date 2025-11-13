@@ -25,36 +25,57 @@ interface Answer {
   answer: string;
 }
 
-const CLARIFYING_QUESTIONS = [
-  "What is the primary goal or objective you want to achieve?",
-  "Who is the target audience or user for this?",
-  "What specific context or domain should be considered?",
-  "Are there any constraints, limitations, or requirements?",
-  "What format or style should the output be in?",
-];
-
 export function PromptRefinementAssistant() {
   // Step management
   const [step, setStep] = useState<"input" | "questions" | "mode" | "result">("input");
   
   // Form data
   const [rawIdea, setRawIdea] = useState("");
+  const [clarifyingQuestions, setClarifyingQuestions] = useState<string[]>([]);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [selectedMode, setSelectedMode] = useState<PromptMode>("natural");
   const [refinedPrompt, setRefinedPrompt] = useState("");
   
   // UI states
   const [isLoading, setIsLoading] = useState(false);
+  const [isGeneratingQuestions, setIsGeneratingQuestions] = useState(false);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
 
-  const handleStartRefinement = () => {
+  const handleStartRefinement = async () => {
     if (!rawIdea.trim()) {
       setError("Please enter your initial prompt idea");
       return;
     }
+    
     setError("");
-    setStep("questions");
+    setIsGeneratingQuestions(true);
+
+    try {
+      // Call API to generate clarifying questions
+      const response = await fetch("/api/generateQuestions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          rawIdea,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to generate questions");
+      }
+
+      setClarifyingQuestions(data.questions);
+      setStep("questions");
+    } catch (err: any) {
+      setError(err.message || "Failed to generate questions. Please try again.");
+    } finally {
+      setIsGeneratingQuestions(false);
+    }
   };
 
   const handleAnswerChange = (question: string, answer: string) => {
@@ -62,7 +83,7 @@ export function PromptRefinementAssistant() {
   };
 
   const handleProceedToMode = () => {
-    const unanswered = CLARIFYING_QUESTIONS.filter((q) => !answers[q]?.trim());
+    const unanswered = clarifyingQuestions.filter((q) => !answers[q]?.trim());
     if (unanswered.length > 0) {
       setError("Please answer all clarifying questions");
       return;
@@ -128,6 +149,7 @@ export function PromptRefinementAssistant() {
 
   const handleReset = () => {
     setRawIdea("");
+    setClarifyingQuestions([]);
     setAnswers({});
     setSelectedMode("natural");
     setRefinedPrompt("");
@@ -195,9 +217,23 @@ export function PromptRefinementAssistant() {
               rows={6}
               className="resize-none"
             />
-            <Button onClick={handleStartRefinement} className="w-full" size="lg">
-              Start Refinement
-              <ArrowRight className="ml-2 size-4" />
+            <Button 
+              onClick={handleStartRefinement} 
+              className="w-full" 
+              size="lg"
+              disabled={isGeneratingQuestions}
+            >
+              {isGeneratingQuestions ? (
+                <>
+                  <RefreshCw className="mr-2 size-4 animate-spin" />
+                  Generating Questions...
+                </>
+              ) : (
+                <>
+                  Start Refinement
+                  <ArrowRight className="ml-2 size-4" />
+                </>
+              )}
             </Button>
           </CardContent>
         </Card>
@@ -209,11 +245,11 @@ export function PromptRefinementAssistant() {
           <CardHeader>
             <CardTitle>Let's clarify your needs</CardTitle>
             <CardDescription>
-              Answer these questions to help us create the perfect prompt for you.
+              Answer these AI-generated questions tailored to your specific idea.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
-            {CLARIFYING_QUESTIONS.map((question, index) => (
+            {clarifyingQuestions.map((question, index) => (
               <div key={index} className="space-y-2">
                 <label className="text-sm font-medium flex items-center gap-2">
                   <span className="flex items-center justify-center size-6 rounded-full bg-primary text-primary-foreground text-xs">
