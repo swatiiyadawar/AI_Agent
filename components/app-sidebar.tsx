@@ -23,132 +23,70 @@ const data = {
       url: "#",
       items: [
         {
-          title: "Installation",
+          title: "Overview",
           url: "#",
         },
         {
-          title: "Project Structure",
+          title: "Quick Start",
           url: "#",
         },
       ],
     },
     {
-      title: "Building Your Application",
+      title: "Prompt Tools",
       url: "#",
       items: [
         {
-          title: "Routing",
-          url: "#",
-        },
-        {
-          title: "Data Fetching",
+          title: "Prompt Refinement",
           url: "#",
           isActive: true,
         },
         {
-          title: "Rendering",
+          title: "Natural Prompts",
           url: "#",
         },
         {
-          title: "Caching",
+          title: "Structured JSON",
+          url: "#",
+        },
+      ],
+    },
+    {
+      title: "Features",
+      url: "#",
+      items: [
+        {
+          title: "AI-Powered Refinement",
           url: "#",
         },
         {
-          title: "Styling",
+          title: "Clarifying Questions",
           url: "#",
         },
         {
-          title: "Optimizing",
+          title: "Multiple Output Formats",
           url: "#",
         },
         {
-          title: "Configuring",
+          title: "Export & Save",
           url: "#",
         },
+      ],
+    },
+    {
+      title: "Resources",
+      url: "#",
+      items: [
         {
-          title: "Testing",
-          url: "#",
-        },
-        {
-          title: "Authentication",
-          url: "#",
-        },
-        {
-          title: "Deploying",
-          url: "#",
-        },
-        {
-          title: "Upgrading",
+          title: "Documentation",
           url: "#",
         },
         {
           title: "Examples",
           url: "#",
         },
-      ],
-    },
-    {
-      title: "API Reference",
-      url: "#",
-      items: [
         {
-          title: "Components",
-          url: "#",
-        },
-        {
-          title: "File Conventions",
-          url: "#",
-        },
-        {
-          title: "Functions",
-          url: "#",
-        },
-        {
-          title: "next.config.js Options",
-          url: "#",
-        },
-        {
-          title: "CLI",
-          url: "#",
-        },
-        {
-          title: "Edge Runtime",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Architecture",
-      url: "#",
-      items: [
-        {
-          title: "Accessibility",
-          url: "#",
-        },
-        {
-          title: "Fast Refresh",
-          url: "#",
-        },
-        {
-          title: "Next.js Compiler",
-          url: "#",
-        },
-        {
-          title: "Supported Browsers",
-          url: "#",
-        },
-        {
-          title: "Turbopack",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Community",
-      url: "#",
-      items: [
-        {
-          title: "Contribution Guide",
+          title: "Best Practices",
           url: "#",
         },
       ],
@@ -168,8 +106,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   <GalleryVerticalEnd className="size-4" />
                 </div>
                 <div className="flex flex-col gap-0.5 leading-none">
-                  <span className="font-medium">Documentation</span>
-                  <span className="">v1.0.0</span>
+                  <span className="font-medium">Prompt Refinement</span>
+                  <span className="">AI Assistant</span>
                 </div>
               </a>
             </SidebarMenuButton>
